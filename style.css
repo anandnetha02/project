@@ -1624,3 +1624,29 @@ button {
         transform: none;
     }
 }
+
+
+/* ==========================================
+   FINAL MOBILE BACKGROUND IMAGE FIX
+   Keep the complete photo visible on phones.
+   The first background layer is the dark overlay;
+   the second layer is the actual photo.
+========================================== */
+
+@media (max-width: 600px) {
+    .welcome,
+    .birthday,
+    .games,
+    .story,
+    .gallery,
+    .college-page,
+    .video-page,
+    .letter-page,
+    .finale {
+        background-size: 100% 100%, contain !important;
+        background-position: center center, center center !important;
+        background-repeat: no-repeat, no-repeat !important;
+        background-attachment: scroll !important;
+        background-color: #d9a0b5;
+    }
+}
