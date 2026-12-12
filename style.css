@@ -1633,7 +1633,12 @@ button {
    the second layer is the actual photo.
 ========================================== */
 
-@media (max-width: 600px) {
+/* =================================
+   MOBILE FULL-SCREEN BACKGROUND
+================================= */
+
+@media screen and (max-width: 600px) {
+
     .welcome,
     .birthday,
     .games,
@@ -1643,10 +1648,18 @@ button {
     .video-page,
     .letter-page,
     .finale {
-        background-size: 100% 100%, contain !important;
-        background-position: center center, center center !important;
-        background-repeat: no-repeat, no-repeat !important;
+
+        background-size: 100% 100% !important;
+
+        background-position: center center !important;
+
+        background-repeat: no-repeat !important;
+
         background-attachment: scroll !important;
-        background-color: #d9a0b5;
+
+        min-height: 100vh;
+        min-height: 100svh;
+
     }
+
 }
