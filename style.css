@@ -1,0 +1,1254 @@
+
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #e879a0 #fff0f5;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: #fff0f5;
+    color: #63394b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    text-align: center;
+    animation: romanticPageEntry 0.9s ease both;
+}
+
+@keyframes romanticPageEntry {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================
+   PAGE BACKGROUNDS
+========================================== */
+
+.welcome {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.30), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/welcome.jpg") center/cover no-repeat;
+}
+
+.birthday {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.25), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/birthday.jpg") center/cover no-repeat;
+}
+
+.games {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.25), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/game-bg.jpg") center/cover no-repeat;
+}
+
+.story {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.25), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/lovestory.jpg") center/cover no-repeat;
+}
+
+.gallery {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.30), rgba(40, 15, 30, 0.45)),
+        url("assets/photos/lovestory.jpg") center/cover no-repeat;
+}
+
+.college-page {
+    background:
+        linear-gradient(rgba(35, 15, 30, 0.35), rgba(35, 15, 30, 0.50)),
+        url("assets/photos/lovestory.jpg") center/cover no-repeat;
+}
+
+.video-page {
+    background:
+        linear-gradient(rgba(35, 15, 30, 0.40), rgba(35, 15, 30, 0.55)),
+        url("assets/photos/finale.jpg") center/cover no-repeat;
+}
+
+.letter-page {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.25), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/letter.jpg") center/cover no-repeat;
+}
+
+.finale {
+    background:
+        linear-gradient(rgba(40, 15, 30, 0.25), rgba(40, 15, 30, 0.40)),
+        url("assets/photos/finale.jpg") center/cover no-repeat;
+}
+
+/* ==========================================
+   COMMON CARDS AND TEXT
+========================================== */
+
+.card {
+    width: 100%;
+    max-width: 850px;
+    padding: 55px 30px;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.card h1,
+.card h2,
+.card p,
+.card .eyebrow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 52px);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #ffc0d8;
+    font-weight: bold;
+}
+
+.card > p:not(.eyebrow) {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: white;
+}
+
+button {
+    background: linear-gradient(135deg, #e75489, #bd3972) !important;
+    color: white !important;
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 30px !important;
+    padding: 13px 28px !important;
+    font-family: inherit;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(120, 25, 65, 0.35);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    background: linear-gradient(135deg, #f77ba8, #d94380) !important;
+    box-shadow: 0 8px 22px rgba(120, 25, 65, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible {
+    outline: 3px solid #ff8fab;
+    outline-offset: 4px;
+}
+
+.music-button {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+    padding: 11px 18px !important;
+    font-size: 13px !important;
+}
+
+.big-heart {
+    font-size: 85px;
+    margin: 25px 0;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 5px 12px rgba(220, 60, 120, 0.3));
+}
+
+.cake {
+    font-size: 100px;
+    margin: 20px 0;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ==========================================
+   CATCH MY LOVE GAME
+========================================== */
+
+#gameArea {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 300px;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #ffe0eb, #fff0f5);
+    border: 2px solid #e58aaa;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+#heartTarget {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 48px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 4px 8px rgba(220, 60, 120, 0.3));
+}
+
+#score {
+    color: #ffb5d0;
+}
+
+#gameMessage {
+    color: white;
+    margin: 15px 0;
+}
+
+#continueGameButton {
+    margin-top: 15px;
+}
+
+/* ==========================================
+   LOVE STORY TIMELINE
+========================================== */
+
+.story-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px auto;
+    max-width: 550px;
+    padding: 15px 0;
+}
+
+.story-timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #ff8fba,
+        #ff4f91,
+        #ff8fba,
+        transparent
+    );
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #ff8fba;
+}
+
+.memory-card {
+    position: relative;
+    z-index: 2;
+    padding: 25px 15px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center;
+}
+
+.memory-card::before {
+    content: "♥";
+    display: block;
+    color: #ff5c9b;
+    font-size: 25px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px #ff8fba;
+}
+
+.memory-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.memory-card h2 {
+    color: #ffd2e4;
+    margin-bottom: 10px;
+}
+
+.memory-card p {
+    color: white;
+    line-height: 1.7;
+}
+
+.story .memory-card {
+    opacity: 0;
+    animation: memoryReveal 0.9s ease forwards;
+}
+
+.story .memory-card:nth-child(1) { animation-delay: 0.2s; }
+.story .memory-card:nth-child(2) { animation-delay: 0.6s; }
+.story .memory-card:nth-child(3) { animation-delay: 1s; }
+.story .memory-card:nth-child(4) { animation-delay: 1.4s; }
+
+@keyframes memoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   BIRTHDAY PAGE
+========================================== */
+
+.birthday h1 {
+    color: white;
+    text-shadow: 0 0 8px #ff8ab5, 0 0 18px #ff4f91, 0 0 30px #ff2d78;
+    animation: birthdayGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes birthdayGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.03); }
+}
+
+.birthday button {
+    animation: birthdayButton 2s ease-in-out infinite;
+}
+
+@keyframes birthdayButton {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+/* ==========================================
+   OUR MEMORIES PHOTO GALLERY
+========================================== */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+.polaroid {
+    background: #fffaf5;
+    padding: 12px 12px 20px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: photoReveal 1s ease both;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+}
+
+.polaroid:nth-child(4) img {
+    object-fit: contain;
+    background: #fffaf5;
+    padding: 5px;
+}
+
+.polaroid p {
+    color: #704354;
+    font-size: 15px;
+    text-align: center;
+    margin: 15px 0 0;
+    text-shadow: none !important;
+}
+
+.polaroid .album-hint {
+    font-size: 12px;
+    color: #c65b80;
+    margin-top: 8px;
+}
+
+.polaroid:nth-child(1) { animation-delay: 0.2s; }
+.polaroid:nth-child(2) { animation-delay: 0.5s; }
+.polaroid:nth-child(3) { animation-delay: 0.8s; }
+.polaroid:nth-child(4) { animation-delay: 1.1s; }
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) rotate(-5deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+/* ==========================================
+   NEW PAGE 1: COLLEGE MEMORIES 🎓
+========================================== */
+
+.college-page .card {
+    max-width: 1100px;
+}
+
+.college-page h1 {
+    color: #fff0f6;
+    text-shadow: 0 0 15px rgba(255, 130, 180, 0.8);
+}
+
+.college-page .eyebrow {
+    color: #ffd0e1;
+}
+
+.college-collage {
+    width: 100%;
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 20px;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(255, 170, 205, 0.25);
+    animation: collegeReveal 1.2s ease both;
+}
+
+.college-collage img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.college-caption {
+    color: #ffe1ed;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 25px auto;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes collegeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ==========================================
+   NEW PAGE 2: VIDEO MEMORIES 🎬
+========================================== */
+
+.video-page .card {
+    max-width: 1100px;
+}
+
+.video-page h1 {
+    color: #fff0f6;
+    text-shadow: 0 0 15px rgba(255, 130, 180, 0.8);
+}
+
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    margin: 40px auto;
+}
+
+.video-memory {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: collegeReveal 1s ease both;
+}
+
+.video-memory:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.video-memory:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.video-memory:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.video-memory h2 {
+    color: #ffe0ec;
+    font-size: 21px;
+    margin: 8px 0 15px;
+}
+
+.video-memory video {
+    width: 100%;
+    max-height: 380px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    background: #160e16;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.video-page .college-caption {
+    margin-top: 30px;
+}
+
+/* ==========================================
+   PERSONAL APOLOGY LETTER 💌
+========================================== */
+
+.letter-container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.letter-subtitle {
+    color: #ffd0e1;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.letter-container > h1 {
+    color: white;
+    font-size: clamp(28px, 5vw, 43px);
+}
+
+.letter-intro {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 20px auto 40px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.envelope-area {
+    margin: 45px auto;
+}
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 155px;
+    margin: auto;
+    cursor: pointer;
+    perspective: 800px;
+    transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e98ba9;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(120, 40, 75, 0.2);
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 85%;
+    height: 80%;
+    left: 7.5%;
+    top: 5%;
+    background: #fffaf0;
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f5b1c5;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 38px;
+    z-index: 4;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened {
+    pointer-events: none;
+}
+
+.envelope-instruction {
+    color: #fff0f6;
+    margin-top: 25px;
+    animation: envelopePulse 2s infinite;
+}
+
+@keyframes envelopePulse {
+    50% { opacity: 0.55; }
+}
+
+.letter-paper {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: clamp(25px, 6vw, 55px);
+    background: #fffdf6;
+    border: 1px solid #f0d7c8;
+    border-radius: 8px;
+    box-shadow: 0 15px 45px rgba(110, 55, 75, 0.16);
+    text-align: left;
+    animation: letterReveal 1.2s ease both;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.letter-paper h2 {
+    color: #a83e68;
+}
+
+.typed-letter {
+    color: #59434b;
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    text-shadow: none !important;
+}
+
+.letter-ending {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px dashed #e5b4c4;
+    text-align: center;
+    color: #a83e68;
+    line-height: 1.8;
+    animation: letterReveal 1.2s ease both;
+}
+
+.letter-ending p {
+    color: #a83e68 !important;
+    text-shadow: none !important;
+}
+
+.letter-ending h2,
+.letter-ending h3 {
+    color: #a83e68;
+    text-shadow: none;
+}
+
+.letter-next-button {
+    margin: 20px auto;
+}
+
+/* ==========================================
+   FINAL BIRTHDAY SURPRISE ❤️
+========================================== */
+
+.final-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 850px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.final-card h1 {
+    color: white;
+    font-size: 36px;
+    text-shadow: 0 0 12px #ff4f91, 0 0 25px #ff8ab5;
+}
+
+.final-card .big-heart {
+    animation: finalHeartBeat 1.2s infinite;
+}
+
+@keyframes finalHeartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.final-message {
+    font-size: 18px;
+    line-height: 1.9;
+    color: white;
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.birthday-wishes {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 480px;
+}
+
+.birthday-wishes p {
+    color: white;
+    margin: 12px 0;
+    line-height: 1.7;
+    animation: wishAppear 0.8s ease both;
+}
+
+.birthday-wishes p:nth-child(1) { animation-delay: 0.3s; }
+.birthday-wishes p:nth-child(2) { animation-delay: 0.7s; }
+.birthday-wishes p:nth-child(3) { animation-delay: 1.1s; }
+.birthday-wishes p:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes wishAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.final-love {
+    color: #ffd0e1;
+    margin: 25px 0 15px;
+    animation: finalGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+    from { text-shadow: 0 0 5px #ffb6c9; }
+    to { text-shadow: 0 0 22px #ff69a0; }
+}
+
+.final-card .signature {
+    color: white;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.final-card::after {
+    content: "August 2011 🌸  •  Today ❤️  •  Forever ♾️";
+    display: block;
+    margin: 30px auto 10px;
+    padding: 20px 12px;
+    max-width: 600px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffe0ec;
+    font-size: clamp(16px, 3vw, 22px);
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   FLOATING HEARTS AND SPARKLES
+========================================== */
+
+.floating-hearts,
+.floating-sparkles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-hearts {
+    z-index: 1;
+}
+
+.floating-sparkles {
+    z-index: 5;
+}
+
+.floating-hearts span,
+.floating-sparkles span {
+    position: absolute;
+    bottom: -50px;
+    opacity: 0;
+    animation: floatHearts 12s linear infinite;
+}
+
+.floating-hearts span {
+    font-size: 24px;
+}
+
+.floating-sparkles span {
+    color: #fff0a8;
+    font-size: 22px;
+    animation-name: sparkleFloat;
+    animation-duration: 9s;
+    text-shadow: 0 0 12px #ffb6c9;
+}
+
+.floating-hearts span:nth-child(1),
+.floating-sparkles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+
+.floating-hearts span:nth-child(2),
+.floating-sparkles span:nth-child(2) { left: 25%; animation-delay: 3s; }
+
+.floating-hearts span:nth-child(3),
+.floating-sparkles span:nth-child(3) { left: 40%; animation-delay: 6s; }
+
+.floating-hearts span:nth-child(4),
+.floating-sparkles span:nth-child(4) { left: 55%; animation-delay: 1s; }
+
+.floating-hearts span:nth-child(5),
+.floating-sparkles span:nth-child(5) { left: 70%; animation-delay: 5s; }
+
+.floating-hearts span:nth-child(6),
+.floating-sparkles span:nth-child(6) { left: 85%; animation-delay: 2s; }
+
+.floating-hearts span:nth-child(7) { left: 95%; animation-delay: 7s; }
+
+@keyframes floatHearts {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15%, 85% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkleFloat {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    20%, 80% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   MUSIC AND BACK TO TOP
+========================================== */
+
+#topButton {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    font-size: 25px !important;
+    z-index: 100;
+}
+
+/* ==========================================
+   FULL SCREEN MEMORY SLIDESHOW
+========================================== */
+
+.memory-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(-45deg, #2b1725, #633653, #3b244d, #8b456b, #2b1725);
+    background-size: 400% 400%;
+    animation: romanticBackground 14s ease infinite;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.memory-slideshow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 182, 193, 0.18), transparent 30%),
+        radial-gradient(circle at 85% 75%, rgba(255, 105, 180, 0.15), transparent 35%);
+}
+
+.memory-slideshow > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes romanticBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#slideshowTitle {
+    color: #ffd6e5;
+    font-size: clamp(24px, 5vw, 38px);
+    margin: 20px 0 30px;
+    text-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+}
+
+.slideshow-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    font-size: 24px !important;
+}
+
+.slideshow-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.memory-media {
+    width: 75%;
+    height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-media img,
+.memory-media video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    animation: memoryAppear 1.1s ease both;
+}
+
+@keyframes memoryAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(15px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+#memoryCounter {
+    color: #ffd6e5;
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+.memory-finish-message {
+    animation: memoryAppear 1.2s ease both;
+    color: #ffe3ed;
+    text-align: center;
+    padding: 20px;
+}
+
+.memory-finish-message h2 {
+    color: #ffd6e5;
+    font-size: clamp(24px, 5vw, 38px);
+}
+
+.memory-finish-message p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .memory-slideshow {
+        padding: 12px;
+    }
+
+    .slideshow-content {
+        gap: 8px;
+    }
+
+    .memory-media {
+        width: calc(100% - 100px);
+        height: 60vh;
+    }
+
+    .slide-arrow {
+        width: 38px;
+        height: 38px;
+        padding: 0 !important;
+        font-size: 18px !important;
+    }
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fff0f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff9ebd, #e879a0);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d95b87;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+    .college-collage img {
+        max-height: 65vh;
+    }
+
+    .video-gallery {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 25px 12px;
+        min-height: 100vh;
+    }
+
+    .card {
+        padding: 40px 15px;
+    }
+
+    .page h1 {
+        font-size: clamp(26px, 8vw, 38px);
+        line-height: 1.25;
+    }
+
+    .page h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+
+    .page p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .page button {
+        max-width: 100%;
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+    }
+
+    .music-button {
+        top: 12px;
+        right: 12px;
+    }
+
+    #gameArea {
+        height: 280px;
+    }
+
+    .story-timeline::before {
+        left: 50%;
+    }
+
+    .memory-card {
+        padding: 20px 10px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        max-width: 320px;
+    }
+
+    .college-collage {
+        padding: 6px;
+        margin: 25px auto;
+    }
+
+    .college-collage img {
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .college-caption {
+        font-size: 15px;
+    }
+
+    .video-gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .video-memory {
+        padding: 10px;
+    }
+
+    .video-memory h2 {
+        font-size: 19px;
+    }
+
+    .video-memory video {
+        max-height: 280px;
+    }
+
+    .letter-paper {
+        padding: 23px 19px;
+    }
+
+    .typed-letter {
+        font-size: 15px;
+    }
+
+    .final-card h1 {
+        font-size: 28px;
+    }
+
+    .big-heart {
+        font-size: 70px;
+    }
+
+    .final-message {
+        font-size: 16px;
+    }
+}
+
+@media screen and (max-width: 900px) and (orientation: landscape) {
+    .page {
+        padding: 25px 15px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 650px;
+        gap: 15px;
+    }
+
+    .video-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

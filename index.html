@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe4ed">
+    <title>A Birthday Surprise ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FLOATING SPARKLES -->
+    <div class="floating-sparkles" aria-hidden="true">
+        <span>✨</span><span>✦</span><span>♡</span>
+        <span>✨</span><span>✧</span><span>♡</span>
+    </div>
+
+    <!-- FLOATING HEARTS -->
+    <div class="floating-hearts" aria-hidden="true">
+        <span>♡</span><span>💕</span><span>♡</span>
+        <span>💗</span><span>♡</span><span>💕</span><span>♡</span>
+    </div>
+
+    <!-- MUSIC CONTROL -->
+    <button id="musicButton" class="music-button" type="button">
+        🎵 Play Music
+    </button>
+
+    <!-- BACKGROUND MUSIC PLAYER -->
+    <audio id="backgroundMusic" preload="auto"></audio>
+
+
+    <!-- 1. WELCOME PAGE -->
+    <section id="welcomeSection" class="page welcome">
+        <div class="card">
+            <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+            <h1>Hey Beautiful! ❤️</h1>
+            <p>A special little world is waiting for you...</p>
+            <div class="big-heart">💕</div>
+
+            <button type="button" onclick="enterWebsite()">
+                Enter Our World ✨
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 2. BIRTHDAY PAGE -->
+    <section id="birthdaySection" class="page birthday" hidden>
+        <div class="card">
+            <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+            <div class="cake">🎂</div>
+            <h1>Happy Birthday! 🎉</h1>
+            <p>You deserve all the happiness in the world.</p>
+
+            <button type="button" onclick="showPage('gamesSection')">
+                Start Our Love Journey 💗
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 3. CATCH MY LOVE GAME -->
+    <section id="gamesSection" class="page games" hidden>
+        <div class="card">
+            <p class="eyebrow">A LITTLE LOVE CHALLENGE</p>
+            <h1>Catch My Love 💗</h1>
+            <p>Touch 10 hearts to unlock our love story!</p>
+
+            <div id="gameArea">
+                <div id="heartTarget" hidden>💗</div>
+            </div>
+
+            <h2>Hearts Caught: <span id="score">0</span>/10</h2>
+
+            <p id="gameMessage">
+                Ready to catch my heart? 🥰
+            </p>
+
+            <button id="startGameButton" type="button">
+                Start Game 🎮
+            </button>
+
+            <button
+                id="continueGameButton"
+                type="button"
+                onclick="showPage('storySection')"
+                hidden>
+                Unlock Our Love Story 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 4. LOVE STORY PAGE -->
+    <section id="storySection" class="page story" hidden>
+        <div class="card">
+            <p class="eyebrow">OUR LITTLE WORLD 💗</p>
+            <h1>Our Love Story 💞</h1>
+            <p>Every beautiful story has a special beginning...</p>
+
+            <div class="story-timeline">
+
+                <div class="memory-card">
+                    <div class="memory-icon">🌸</div>
+                    <h2>The Beginning</h2>
+                    <p>A simple moment that became something special.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-icon">💬</div>
+                    <h2>Our Conversations</h2>
+                    <p>From little talks to endless conversations, you became my favourite person.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-icon">🥰</div>
+                    <h2>My Favourite Person</h2>
+                    <p>Every smile, every laugh and every little moment with you means so much to me.</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-icon">♾️</div>
+                    <h2>Forever Us</h2>
+                    <p>This is not the end of our story. The best chapters are still waiting for us.</p>
+                </div>
+
+            </div>
+
+            <button type="button" onclick="showPage('gallerySection')">
+                See Our Memories 📸
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 5. OUR MEMORIES GALLERY -->
+    <section id="gallerySection" class="page gallery" hidden>
+        <div class="card">
+            <p class="eyebrow">OUR BEAUTIFUL MOMENTS 💗</p>
+            <h1>Our Memories 📸</h1>
+            <p>Every picture holds a little piece of our love story.</p>
+
+            <div class="photo-gallery">
+
+                <div class="polaroid" onclick="openMemoryAlbum(1)">
+                    <img src="assets/gallery/photo1.jpg"
+                         alt="Our Beautiful Beginning" loading="lazy">
+                    <p>Our Beautiful Beginning ❤️</p>
+                    <p class="album-hint">Tap to explore 💌</p>
+                </div>
+
+                <div class="polaroid" onclick="openMemoryAlbum(2)">
+                    <img src="assets/gallery/photo2.jpg"
+                         alt="My Favourite Smile" loading="lazy">
+                    <p>My Favourite Smile 🥰</p>
+                    <p class="album-hint">Tap to explore 💌</p>
+                </div>
+
+                <div class="polaroid" onclick="openMemoryAlbum(3)">
+                    <img src="assets/gallery/photo3.jpg"
+                         alt="Special Moments" loading="lazy">
+                    <p>Special Moments 🌸</p>
+                    <p class="album-hint">Tap to explore 💌</p>
+                </div>
+
+                <div class="polaroid" onclick="openMemoryAlbum(4)">
+                    <img src="assets/gallery/photo4.jpg"
+                         alt="Forever Memories" loading="lazy">
+                    <p>Forever Memories ♾️</p>
+                    <p class="album-hint">Tap to explore 💌</p>
+                </div>
+
+            </div>
+
+            <button type="button" onclick="showPage('collegeSection')">
+                Our College Memories 🎓
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 6. COLLEGE MEMORIES PAGE -->
+    <section id="collegeSection" class="page college-page" hidden>
+        <div class="card">
+            <p class="eyebrow">A SPECIAL CHAPTER OF OUR STORY 🎓</p>
+
+            <h1>Our College Memories ❤️</h1>
+
+            <p>
+                So many pictures, little moments and beautiful memories.
+                Every single one has a story of its own.
+            </p>
+
+            <div class="college-collage">
+                <img
+                    src="assets/gallery/college-memories.jpg"
+                    alt="Our complete college memories photo collage"
+                    loading="lazy">
+            </div>
+
+            <p class="college-caption">
+                Different moments, countless memories, one beautiful story. 💗
+            </p>
+
+            <button type="button" onclick="showPage('videoSection')">
+                Watch Our Video Memories 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 7. VIDEO MEMORIES PAGE -->
+    <section id="videoSection" class="page video-page" hidden>
+        <div class="card">
+            <p class="eyebrow">OUR MOMENTS IN MOTION 🎬</p>
+
+            <h1>Our Video Memories ❤️</h1>
+
+            <p>
+                Pictures capture a moment.
+                Videos let us experience it again. 🥰
+            </p>
+
+            <div class="video-gallery">
+
+                <div class="video-memory">
+                    <h2>Memory One 💗</h2>
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/gallery/photo1/video1.mp4"
+                                type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+
+                <div class="video-memory">
+                    <h2>Memory Two 🌸</h2>
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/gallery/photo2/video1.mp4"
+                                type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+
+                <div class="video-memory">
+                    <h2>Memory Three ❤️</h2>
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/gallery/photo4/video1.mp4"
+                                type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+
+                <div class="video-memory">
+                    <h2>Memory Four 🌸</h2>
+                    <video controls playsinline preload="metadata">
+                        <source src="assets/gallery/photo3/video2.mp4"
+                                type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+
+            </div>
+
+            <p class="college-caption">
+                Every moment with you is worth watching again. ❤️
+            </p>
+
+            <button type="button" onclick="showPage('letterSection')">
+                Read My Letter 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 8. PERSONAL APOLOGY LETTER PAGE -->
+    <section id="letterSection" class="page letter-page" hidden>
+        <div class="letter-container">
+
+            <p class="letter-subtitle">A MESSAGE FROM MY HEART ❤️</p>
+            <h1>One Thing I Never Said Properly...</h1>
+
+            <p class="letter-intro">
+                There are some feelings that words cannot easily explain.
+                But today, I want to try.
+            </p>
+
+            <div class="envelope-area" id="envelopeArea">
+                <div class="envelope"
+                     id="loveEnvelope"
+                     onclick="openLoveLetter()">
+
+                    <div class="envelope-back"></div>
+                    <div class="envelope-paper"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-heart">❤️</div>
+                </div>
+
+                <p class="envelope-instruction" id="envelopeInstruction">
+                    Tap the envelope to open your letter 💌
+                </p>
+            </div>
+
+            <div class="letter-paper" id="letterPaper" hidden>
+                <div class="letter-decoration">🌸 ❤️ 🌸</div>
+                <h2>My Dearest Love,</h2>
+
+                <div id="typedLetter" class="typed-letter"></div>
+
+                <div id="letterEnding" class="letter-ending" hidden>
+                    <p>Our story started in 2011.</p>
+                    <p>I hope we keep writing it forever. ❤️</p>
+                    <h2>Forever yours,</h2>
+                    <h3>Your Anand ❤️</h3>
+                </div>
+            </div>
+
+            <button class="letter-next-button"
+                    id="letterNextButton"
+                    type="button"
+                    onclick="showPage('finalSection')"
+                    hidden>
+                Continue to Your Surprise ❤️
+            </button>
+        </div>
+    </section>
+
+
+    <!-- 9. FINAL BIRTHDAY SURPRISE -->
+    <section id="finalSection" class="page finale" hidden>
+        <div class="card final-card">
+
+            <p class="eyebrow">MADE WITH ALL MY LOVE ❤️</p>
+            <div class="big-heart">❤️</div>
+
+            <h1>Happy Birthday, My Love! 🎂</h1>
+
+            <p class="final-message">
+                Today is all about you, your smile, your happiness
+                and all the beautiful things you deserve.
+            </p>
+
+            <div class="birthday-wishes">
+                <p>🌸 May your life always be filled with happiness.</p>
+                <p>✨ May all your dreams come true.</p>
+                <p>💕 May you always keep that beautiful smile.</p>
+                <p>♾️ And may we create countless memories together.</p>
+            </div>
+
+            <h2 class="final-love">You are my favourite person. ❤️</h2>
+            <p class="signature">With endless love, Anand 💌</p>
+
+            <button type="button" onclick="showPage('welcomeSection')">
+                Replay Our Journey 💕
+            </button>
+        </div>
+    </section>
+
+
+    <!-- BACK TO TOP BUTTON -->
+    <button
+        id="topButton"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- FULL SCREEN MEMORY SLIDESHOW -->
+    <div id="memorySlideshow" class="memory-slideshow" hidden>
+
+        <button id="closeSlideshow"
+                class="slideshow-close"
+                type="button"
+                aria-label="Close slideshow">
+            ✕
+        </button>
+
+        <h2 id="slideshowTitle">Our Beautiful Memories ❤️</h2>
+
+        <div class="slideshow-content">
+
+            <button id="prevMemory"
+                    class="slide-arrow"
+                    type="button"
+                    aria-label="Previous memory">
+                ❮
+            </button>
+
+            <div id="memoryMedia" class="memory-media"></div>
+
+            <button id="nextMemory"
+                    class="slide-arrow"
+                    type="button"
+                    aria-label="Next memory">
+                ❯
+            </button>
+        </div>
+
+        <p id="memoryCounter">1 / 3</p>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
