@@ -1633,9 +1633,10 @@ button {
    the second layer is the actual photo.
 ========================================== */
 
-/* =================================
-   MOBILE FULL-SCREEN BACKGROUND
-================================= */
+
+/* ==========================================
+   MOBILE BACKGROUND - SHOW COMPLETE PHOTO
+========================================== */
 
 @media screen and (max-width: 600px) {
 
@@ -1649,17 +1650,20 @@ button {
     .letter-page,
     .finale {
 
-        background-size: 100% 100% !important;
+        /* Dark colour for any remaining empty space */
+        background-color: #3b2330 !important;
 
-        background-position: center center !important;
+        /* Gradient fills the page; photo keeps its proportions */
+        background-size: 100% 100%, contain !important;
 
-        background-repeat: no-repeat !important;
+        background-position: center center, center center !important;
+
+        background-repeat: no-repeat, no-repeat !important;
 
         background-attachment: scroll !important;
 
         min-height: 100vh;
         min-height: 100svh;
-
     }
-
 }
+
