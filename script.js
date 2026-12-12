@@ -1,4 +1,33 @@
+// ==========================================
+// WEBSITE PASSWORD PROTECTION ❤️
+// ==========================================
 
+const correctPassword = "1921";
+
+function checkWebsitePassword() {
+
+    const passwordInput =
+        document.getElementById("websitePassword");
+
+    const passwordMessage =
+        document.getElementById("passwordMessage");
+
+    const enteredPassword = passwordInput.value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("passwordSection").hidden = true;
+
+        showPage("welcomeSection");
+
+    } else {
+
+        passwordMessage.textContent =
+            "Oops! That's not our secret password. Try again ❤️";
+
+        passwordInput.value = "";
+    }
+}
 // ==========================================
 // WEBSITE PAGE NAVIGATION
 // ==========================================

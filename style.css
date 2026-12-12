@@ -1666,4 +1666,75 @@ button {
         min-height: 100svh;
     }
 }
+/* ==========================================
+   PASSWORD SCREEN ❤️
+========================================== */
 
+.password-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        linear-gradient(rgba(40, 10, 25, 0.55), rgba(40, 10, 25, 0.75)),
+        url("assets/photos/welcome.jpg") center/cover no-repeat;
+    text-align: center;
+}
+
+.password-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.password-heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.password-card h1 {
+    margin-bottom: 15px;
+}
+
+.password-card p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.password-card input {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+.password-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7ba8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#passwordMessage {
+    margin-top: 15px;
+    color: #ffe0eb;
+    font-weight: bold;
+}
